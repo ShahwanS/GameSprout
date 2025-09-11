@@ -43,6 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
+      <script defer src="https://umami.stormyfocus.cloud/script.js" data-website-id="ffedb6e5-0551-4780-99c5-94d784b7e076"></script>
       <body className="bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900">
         <RoomPersistenceProvider>
           <Navbar />
