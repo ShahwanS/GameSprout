@@ -13,12 +13,13 @@ import {
 } from "react-icons/fa";
 import { Fish } from "lucide-react";
 import { Sparkles } from "lucide-react";
+import type { IconBaseProps } from "react-icons";
 
 interface NavLinkItem {
   to: string;
   text: string;
   fullText?: string;
-  IconComponent: React.ComponentType<{ className?: string }>;
+  IconComponent: React.ComponentType<IconBaseProps>;
   type?: "LOCAL" | "ONLINE";
   slug?: string;
 }
@@ -75,7 +76,7 @@ export function Navbar() {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg group-hover:shadow-purple-500/25 transition-all duration-300">
-              <FaGamepad className="w-4 h-4 text-white" />
+              <FaGamepad size={16} color="white" />
             </div>
             <div className="flex items-center gap-2">
               <span className="font-black text-xl tracking-tight bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -106,14 +107,19 @@ export function Navbar() {
                     }`
                   }
                 >
-                  <div className="flex items-center gap-2">
-                    <item.IconComponent className={`w-4 h-4 transition-colors duration-300 ${
-                      ({ isActive }: { isActive: boolean }) => isActive ? "text-purple-400" : "text-gray-400 group-hover:text-purple-400"
-                    }`} />
-                    <span>{item.fullText || item.text}</span>
-                  </div>
-                  {/* Hover effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  {({ isActive }) => (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <item.IconComponent 
+                          size={16}
+                          color={isActive ? "#a855f7" : "#9ca3af"}
+                        />
+                        <span>{item.fullText || item.text}</span>
+                      </div>
+                      {/* Hover effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </>
+                  )}
                 </NavLink>
               );
             })}
@@ -137,14 +143,19 @@ export function Navbar() {
                     }`
                   }
                 >
-                  <div className="flex items-center gap-1">
-                    <item.IconComponent className={`w-3 h-3 transition-colors duration-300 ${
-                      ({ isActive }: { isActive: boolean }) => isActive ? "text-purple-400" : "text-gray-400 group-hover:text-purple-400"
-                    }`} />
-                    <span>{item.text}</span>
-                  </div>
-                  {/* Hover effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  {({ isActive }) => (
+                    <>
+                      <div className="flex items-center gap-1">
+                        <item.IconComponent 
+                          size={12}
+                          color={isActive ? "#a855f7" : "#9ca3af"}
+                        />
+                        <span>{item.text}</span>
+                      </div>
+                      {/* Hover effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </>
+                  )}
                 </NavLink>
               );
             })}
@@ -157,9 +168,9 @@ export function Navbar() {
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <FaTimes className="w-5 h-5" />
+              <FaTimes size={20} />
             ) : (
-              <FaBars className="w-5 h-5" />
+              <FaBars size={20} />
             )}
           </button>
         </div>
@@ -191,20 +202,25 @@ export function Navbar() {
                   }`
                 }
               >
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
-                  ({ isActive }: { isActive: boolean }) => isActive 
-                    ? "bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg" 
-                    : "bg-white/5 group-hover:bg-white/10"
-                }`}>
-                  <item.IconComponent className={`w-4 h-4 ${
-                    ({ isActive }: { isActive: boolean }) => isActive ? "text-white" : "text-gray-400 group-hover:text-purple-400"
-                  }`} />
-                </div>
-                <span>{item.fullText || item.text}</span>
-                {item.type === "ONLINE" && (
-                  <span className="ml-auto px-2 py-1 text-xs bg-purple-500/20 text-purple-400 rounded-full border border-purple-500/30">
-                    Online
-                  </span>
+                {({ isActive }) => (
+                  <>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                      isActive 
+                        ? "bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg" 
+                        : "bg-white/5 group-hover:bg-white/10"
+                    }`}>
+                      <item.IconComponent 
+                        size={16}
+                        color={isActive ? "white" : "#9ca3af"}
+                      />
+                    </div>
+                    <span>{item.fullText || item.text}</span>
+                    {item.type === "ONLINE" && (
+                      <span className="ml-auto px-2 py-1 text-xs bg-purple-500/20 text-purple-400 rounded-full border border-purple-500/30">
+                        Online
+                      </span>
+                    )}
+                  </>
                 )}
               </NavLink>
             );
